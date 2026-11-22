@@ -58,41 +58,39 @@
                     <p>Tähdellä (*) merkityt kentät ovat pakollisia</p>
 
                     <form action="#" method="post">
-                        <fieldset>
-                            <div class="kentta">
-                                <label for="nimi">Nimesi <span class="pakollinen">*</span></label>
-                                <input type="text" id="nimi" name="kokonimi" placeholder="Etunimi Sukunimi"
-                                    autocomplete="name" maxlength="100" required>
-                            </div>
-                            <div class="kentta">
-                                <label for="sposti">Sähköposti <span class="pakollinen">*</span></label>
-                                <input type="email" id="sposti" name="sposti" placeholder="etunimi.sukunimi@domain.fi"
-                                    autocomplete="email" maxlength="100" required>
-                            </div>
-                            <div class="kentta">
-                                <label for="puh">Puhelinnumero <span class="pakollinen">*</span></label>
-                                <input type="tel" id="puh" name="puhelin" placeholder="+3581234567" autocomplete="tel"
-                                    maxlength="20" required>
-                            </div>
 
-                        </fieldset>
-                        <fieldset>
+                        <div class="kentta">
+                            <label for="nimi">Nimi <span class="pakollinen">*</span></label>
+                            <input type="text" id="nimi" name="kokonimi" placeholder="Etunimi Sukunimi"
+                                autocomplete="name" maxlength="100" required>
+                        </div>
+                        <div class="kentta">
+                            <label for="sposti">Sähköposti <span class="pakollinen">*</span></label>
+                            <input type="email" id="sposti" name="sposti" placeholder="etunimi.sukunimi@domain.fi"
+                                autocomplete="email" maxlength="100" required>
+                        </div>
+                        <div class="kentta">
+                            <label for="puh">Puhelinnumero <span class="pakollinen">*</span></label>
+                            <input type="tel" id="puh" name="puhelin" placeholder="+3581234567" autocomplete="tel"
+                                maxlength="20" required>
+                        </div>
 
-                            <label for="aihe">Yhteydenoton aihe <span class="pakollinen">*</span></label>
-                            <select name="aihe" id="aihe" required>
-                                <option value="">Valitse aihe</option>
-                                <option value="viranomaisasia">Viranomaisasia</option>
-                                <option value="ampumarata">Ampumarata</option>
-                                <option value="Simulaattori">Simulaattorin vuokraus</option>
-                            </select>
-                            <div class="kentta">
-                                <label for="viesti">Kuvaile asiasi tähän<nav></nav> <span
-                                        class="pakollinen">*</span></label>
-                                <textarea name="viesti" id="viesti" rows="8" placeholder="Kuvaile asiasi tähän"
-                                    maxlength="1000" required></textarea>
-                            </div>
 
-                        </fieldset>
+
+                        <label for="aihe">Yhteydenoton aihe <span class="pakollinen">*</span></label>
+                        <select name="aihe" id="aihe" required>
+                            <option value="">Valitse aihe</option>
+                            <option value="viranomaisasia">Viranomaisasia</option>
+                            <option value="ampumarata">Ampumarata</option>
+                            <option value="Simulaattori">Simulaattorin vuokraus</option>
+                        </select>
+                        <div class="kentta">
+                            <label for="viesti">Kuvaile asiasi tähän<span class="pakollinen">*</span></label>
+                            <textarea name="viesti" id="viesti" rows="8" placeholder="Kuvaile asiasi tähän"
+                                maxlength="1000" required></textarea>
+                        </div>
+
+
                         <div class="painikkeet">
                             <button type="submit">Lähetä</button>
 
