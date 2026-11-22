@@ -214,7 +214,11 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     HINNASTOT (KAIKKI SIVUT)
 *******************************************/
 .hinnasto {
-    text-align: left;
+    td,th:nth-child(1) {
+        text-align: left; }
+    td:nth-child(2) {
+        text-align: right; }
+
     border: 1px solid;
     border-radius: 5px;
     padding: 15px;
