@@ -48,9 +48,9 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 
 .header h1 {
     position: absolute;
-    z-index: 2;
-    top: 73%;
-    left: 52%;
+    z-index: 3;
+    top: 80%;
+    left: 50%;
     transform: translate(-50%, -50%);
     width: 90%;
     color: white;
@@ -71,8 +71,8 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 .logo {
     position: absolute;
     z-index: 2;
-    left: 20px;
-    top: 60%;
+    left: 8%;
+    top: 54%;
     width: 100px;
     height: auto;
     transform: translateY(-50%);
