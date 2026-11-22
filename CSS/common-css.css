@@ -191,7 +191,8 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 
 .card img {
     grid-column: 1;
-    width: 300px;
+    width: 100%;
+    max-width: 450px;
     height: 180px;
     object-fit: cover;
     object-position: center;
