@@ -39,20 +39,68 @@
                 <article class="card">
 
                     <h3>Kinnulan riistanhoitoyhdistys</h3>
-                    <time class="article-date" datetime="2026-07-25">25.7.2026</time>
                     <dl class="contact-list">
                         <dt>Puhelin</dt>
-                        <dd><a href="tel:+358401234567">040 123 4567</a></dd>
+                        <dd><a href="tel:+358401234567">040-213 4567</a></dd>
                         <dt>Sähköposti</dt>
                         <dd><a href="mailto:kinnula@rhy.riista.fi">kinnula@rhy.riista.fi</a></dd>
                     </dl>
-                </article>
-                 <article class="card">
 
-                    <h3>Yhdistyksen toimihenkilöt</h3>
-                    <time class="article-date" datetime="2026-07-20">20.7.2026</time>
-                    <p>Listaus toimihenkilöistä löytyy:</p><br>
-                    <a href="https://www.eraverkko.fi/rhy/kinnulan-riistanhoitoyhdistys">Eräverkosta</a>
+                    <p>Listaus toimihenkilöistä löytyy linkistä:
+                        <a href="https://www.eraverkko.fi/rhy/kinnulan-riistanhoitoyhdistys">Eräverkko</a>
+                    </p>
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Ota yhteyttä</h3>
+                    <p>Tähdellä (*) merkityt kentät ovat pakollisia</p>
+
+                    <form action="#" method="post">
+                        <fieldset>
+                            <div class="kentta">
+                                <label for="nimi">Nimesi <span class="pakollinen">*</span></label>
+                                <input type="text" id="nimi" name="kokonimi" placeholder="Etunimi Sukunimi"
+                                    autocomplete="name" maxlength="100" required>
+                            </div>
+                            <div class="kentta">
+                                <label for="sposti">Sähköposti <span class="pakollinen">*</span></label>
+                                <input type="email" id="sposti" name="sposti" placeholder="etunimi.sukunimi@domain.fi"
+                                    autocomplete="email" maxlength="100" required>
+                            </div>
+                            <div class="kentta">
+                                <label for="puh">Puhelinnumero <span class="pakollinen">*</span></label>
+                                <input type="tel" id="puh" name="puhelin" placeholder="+3581234567" autocomplete="tel"
+                                    maxlength="20" required>
+                            </div>
+
+                        </fieldset>
+                        <fieldset>
+
+                            <label for="aihe">Yhteydenoton aihe <span class="pakollinen">*</span></label>
+                            <select name="aihe" id="aihe" required>
+                                <option value="">Valitse aihe</option>
+                                <option value="viranomaisasia">Viranomaisasia</option>
+                                <option value="ampumarata">Ampumarata</option>
+                                <option value="Simulaattori">Simulaattorin vuokraus</option>
+                            </select>
+                            <div class="kentta">
+                                <label for="viesti">Kuvaile asiasi tähän<nav></nav> <span
+                                        class="pakollinen">*</span></label>
+                                <textarea name="viesti" id="viesti" rows="8" placeholder="Kuvaile asiasi tähän"
+                                    maxlength="1000" required></textarea>
+                            </div>
+
+                        </fieldset>
+                        <div class="painikkeet">
+                            <button type="submit">Lähetä</button>
+                            <button type="reset" class="tyhjenna">Tyhjennä</button>
+                        </div>
+                    </form>
+
+                    <p id="lomake-kuittaus" role="status" aria-live="polite"></p>
+
                 </article>
             </div>
         </main>
@@ -77,6 +125,63 @@
             <p>&copy; 2026 Kinnulan riistanhoitoyhdistys</p>
         </footer>
     </div>
+
+    <script>
+        const lomake = document.querySelector("form");
+        const nimi = document.querySelector("#nimi");
+        const sahkoposti = document.querySelector("#sposti");
+        const puhelin = document.querySelector("#puh");
+        const aihe = document.querySelector("#aihe");
+        const viesti = document.querySelector("#viesti");
+
+        function paivitaMukautettuVirhe(kentta) {
+            kentta.setCustomValidity("");
+
+            if (kentta.validity.valueMissing) {
+                kentta.setCustomValidity(
+                    kentta === nimi ? "Täytä nimesi." :
+                        kentta === sahkoposti ? "Täytä sähköpostiosoitteesi." :
+                            kentta === puhelin ? "Täytä puhelinnumerosi." :
+                                kentta === aihe ? "Valitse yhteydenoton aihe." :
+                                    "Kuvaile asiasi."
+                );
+            } else if (kentta === nimi && kentta.value.trim().length < 2) {
+                kentta.setCustomValidity("Nimen tulee olla vähintään kaksi merkkiä.");
+            } else if (kentta === sahkoposti && kentta.validity.typeMismatch) {
+                kentta.setCustomValidity("Syötä kelvollinen sähköpostiosoite muodossa nimi@domain.fi.");
+            }
+        }
+
+        [nimi, sahkoposti, puhelin, aihe, viesti].forEach((kentta) => {
+            kentta.addEventListener("invalid", () => paivitaMukautettuVirhe(kentta));
+            kentta.addEventListener("input", () => kentta.setCustomValidity(""));
+            kentta.addEventListener("change", () => kentta.setCustomValidity(""));
+        });
+
+        sahkoposti.addEventListener("input", () => {
+            if (sahkoposti.value && sahkoposti.validity.typeMismatch) {
+                sahkoposti.setCustomValidity(
+                    "Syötä kelvollinen sähköpostiosoite muodossa nimi@domain.fi."
+                );
+            }
+        });
+
+        lomake.addEventListener("reset", () => {
+            [nimi, sahkoposti, puhelin, aihe, viesti].forEach((kentta) => kentta.setCustomValidity(""));
+        });
+
+
+        lomake.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const kuittaus = document.querySelector("#lomake-kuittaus");
+            kuittaus.textContent =
+                "Kiitos, viestisi lähetettiin eteenpäin!";
+
+            lomake.reset();
+        });
+
+    </script>
 </body>
 
 </html>

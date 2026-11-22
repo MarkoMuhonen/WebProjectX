@@ -5,11 +5,10 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    /* background-color: rgb(14, 131, 14); */
+    font-family: Arial, Helvetica, sans-serif;    
     background-color: rgb(238, 241, 234);
     width: 100%;
-  
+
 }
 
 /******************************************
@@ -24,16 +23,14 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
         "main"
         "footer";
     grid-template-rows:
-    auto
-    auto
-    1fr
-    auto;
-    
+        auto auto 1fr auto;
+
     min-height: 100vh;
     gap: 20px;
     width: 100%;
     max-width: 1000px;
-    margin: 0 auto;     /* keskitys vaakasuunnassa */
+    margin: 0 auto;
+    /* keskitys vaakasuunnassa */
     padding: 10px;
 }
 
@@ -44,7 +41,7 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 .header {
     grid-area: header;
     padding: 0px;
-    margin: 0 auto; 
+    margin: 0 auto;
     text-align: center;
 }
 
@@ -88,6 +85,7 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     background-color: rgb(113, 172, 101);
     border-radius: 8px;
 }
+
 .nav a:hover {
     color: darkorange;
     background-color: lightgreen;
@@ -172,13 +170,13 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     grid-column: 1;
     width: 100%;
     max-width: 100%;
-    
+
     object-fit: cover;
     object-position: center;
 }
 
 @media (max-width: 400px) {
-       
+
     .card {
         grid-template-columns: 1fr;
     }
@@ -214,10 +212,15 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     HINNASTOT (KAIKKI SIVUT)
 *******************************************/
 .hinnasto {
-    td,th:nth-child(1) {
-        text-align: left; }
+
+    td,
+    th:nth-child(1) {
+        text-align: left;
+    }
+
     td:nth-child(2) {
-        text-align: right; }
+        text-align: right;
+    }
 
     border: 1px solid;
     border-radius: 5px;
@@ -225,6 +228,87 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 
     table {
         width: 100%;
+    }
+}
+
+
+/******************************************
+    YHTEYSTIEDOT ja YHTEYDENTOTTO
+*******************************************/
+
+form {
+    background-color: white;
+    padding: 15px;
+    border: 1px solid;
+    border-radius: 8px;
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid #222;
+        margin-bottom: 5px;
+    }
+
+    fieldset {
+        border: 1px solid #222;
+        border-radius: 6px;
+
+        padding: 16px;
+        margin-bottom: 10PX;
+    }
+
+    .kentta {
+        margin-bottom: 15px;
+    }
+
+    .kentta:last-child {
+        margin-bottom: 0;
+    }
+
+    .kentta label {
+        display: block;
+    }
+
+    /* koskee kaikkia muita paitsi radio & checkbox */
+    input:not([type="radio"], [type="checkbox"]),
+    select,
+    textarea {
+        display: block;
+        width: 100%;
+    }
+
+    /* Näytetään virheellinen kenttä punaisella borderilla */
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+        border: 2px solid red;
+    }
+
+    .painikkeet {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    button,
+    .tyhjenna {
+        background-color: darkgreen;
+        color: lightgreen;
+        border: 1px solid blue;
+        padding: 10px;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    button:hover,
+    .tyhjenna:hover {
+        background-color: lightgreen;
+        color: rgb(113, 172, 101);
+
     }
 }
 
@@ -263,7 +347,7 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 h1,
 h2,
 h3 {
-    font-family: Arial, Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* ox, % yms kirjoitetaan suoraan luvun perään */
