@@ -43,6 +43,23 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     padding: 0px;
     margin: 0 auto;
     text-align: center;
+    position: relative;
+}
+
+.header h1 {
+    position: absolute;
+    z-index: 2;
+    top: 73%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    color: white;
+    text-shadow: 2px 2px 4px black;
+}
+
+.header figure {
+    position: relative;
+    margin: 0;
 }
 
 .header img:not(.logo) {
@@ -52,12 +69,24 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 }
 
 .logo {
+    position: absolute;
+    z-index: 2;
+    left: 20px;
+    top: 60%;
     width: 100px;
     height: auto;
-    position: relative;
-    /*
-    top: 10px;
-    left: 10px;*/
+    transform: translateY(-50%);
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .logo {
+        left: 10px;
+        width: 60px;
+    }
 }
 
 /******************************************
@@ -115,6 +144,8 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 .hero .card,
 .hero .card-hero {
     max-width: none;
+   
+
 }
 
 
@@ -170,8 +201,8 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     grid-column: 1;
     width: 100%;
     max-width: 100%;
-
-    object-fit: cover;
+    height: 400px;
+    object-fit: contain;
     object-position: center;
 }
 
@@ -292,6 +323,9 @@ form {
         flex-wrap: wrap;
         gap: 10px;
     }
+
+    /* TODO: poista tyhjennys, jos ei tule käyttöön muualla */
+
 
     button,
     .tyhjenna {
