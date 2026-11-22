@@ -48,10 +48,19 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     text-align: center;
 }
 
-.header img {
+.header img:not(.logo) {
     display: block;
     width: 100%;
     height: auto;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    position: relative;
+    /*
+    top: 10px;
+    left: 10px;*/
 }
 
 /******************************************
@@ -131,9 +140,6 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
     SISÄLTÖKORTIT (KAIKKI SIVUT)
 *******************************************/
 
-/* KORTIT HORI(Zontal) ja VER(tical)  */
-
-
 .card,
 .card-hero {
     display: grid;
@@ -203,6 +209,21 @@ KOKO SIVUN GRID (KAIKKI SIVUT)
 .card ol {
     margin-left: 20px;
 }
+
+/******************************************
+    HINNASTOT (KAIKKI SIVUT)
+*******************************************/
+.hinnasto {
+    text-align: left;
+    border: 1px solid;
+    border-radius: 5px;
+    padding: 15px;
+
+    table {
+        width: 100%;
+    }
+}
+
 
 /******************************************
     SIDEBAR (KAIKKI SIVUT)
