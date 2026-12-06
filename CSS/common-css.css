@@ -127,9 +127,9 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
     outline-offset: 3px;
+    outline: 3px solid #3b2a18;
     box-shadow: 0 0 0 2px #fff;
-    outline: #3b2a18;            
-            }
+}
 
 .skip-link {
     position: absolute;
@@ -209,7 +209,7 @@ textarea:focus-visible {
     background-color: rgb(214, 224, 206);
     border: 1px solid #222;
     border-radius: 6px;
-    padding: 20px;
+    padding: 30px;
     width: 100%;
     max-width: 800px;
     justify-self: center;
@@ -290,7 +290,7 @@ textarea:focus-visible {
 *******************************************/
 
 .hinnasto h4 {
-        padding: 0.2rem;
+    padding: 0.2rem;
 }
 
 .hinnasto {
