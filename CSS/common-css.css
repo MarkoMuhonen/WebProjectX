@@ -126,9 +126,9 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 2px solid #473411;
     outline-offset: 3px;
-}
+    box-shadow: 0 0 0 2px #fff;            
+            }
 
 .skip-link {
     position: absolute;
@@ -214,6 +214,9 @@ textarea:focus-visible {
     justify-self: center;
 }
 
+.card-hero .article-date {
+    text-align: center;
+}
 
 .card h3 {
     margin: 0;
@@ -266,6 +269,8 @@ textarea:focus-visible {
     font-size: 0.8rem;
     font-style: italic;
 }
+
+
 
 .contact-list {
     display: grid;
