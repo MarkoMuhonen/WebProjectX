@@ -289,11 +289,17 @@ textarea:focus-visible {
 /******************************************
     HINNASTOT (KAIKKI SIVUT)
 *******************************************/
+
+.hinnasto h4 {
+        padding: 0.2rem;
+}
+
 .hinnasto {
 
     td,
     th:nth-child(1) {
         text-align: left;
+        padding: 0.1rem;
     }
 
     td:nth-child(2) {
