@@ -6,9 +6,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    /* background-color: rgb(238, 241, 234); */
     width: 100%;
-
 }
 
 /******************************************
@@ -164,7 +162,7 @@ textarea:focus-visible {
 
 .nav-toggle,
 .nav-toggle-label {
-  display: none;
+    display: none;
 }
 
 /******************************************
@@ -191,10 +189,7 @@ textarea:focus-visible {
 .hero .card,
 .hero .card-hero {
     max-width: none;
-
-
 }
-
 
 .article-grid {
     display: grid;
@@ -312,7 +307,7 @@ textarea:focus-visible {
         cursor: pointer;
     }
 
-    .nav-toggle:focus-visible + .nav-toggle-label {
+    .nav-toggle:focus-visible+.nav-toggle-label {
         outline: 3px solid #3b2a18;
         outline-offset: 3px;
         box-shadow: 0 0 0 2px #fff;
@@ -325,7 +320,7 @@ textarea:focus-visible {
         background-color: transparent;
     }
 
-    .nav-toggle:checked ~ .nav {
+    .nav-toggle:checked~.nav {
         display: flex;
     }
 
@@ -341,7 +336,6 @@ textarea:focus-visible {
     font-size: 0.8rem;
     font-style: italic;
 }
-
 
 
 .contact-list {
@@ -473,7 +467,8 @@ form {
 *******************************************/
 
 
-/* Mietitään käytetäänkö
+/*  Mietitään käytetäänkö, jätetty tarkoituksella.
+    Toistaiseksi sivun rakennu halutun yksinkertainen.
 .sidebar {
     grid-area: sidebar;
     background-color: azure;
@@ -496,7 +491,6 @@ form {
 /******************************************
     YLEISTÄ (KAIKKI SIVUT)
 *******************************************/
-
 
 /* Useampi elementti saa saman tyylin */
 h1,
