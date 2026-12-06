@@ -1,9 +1,17 @@
 Tehtävää / korjattavaa
 
 
-22.11.2026 TODO Bannerimuutokset kaikille sivuille
+
+22.11.2026 TODO Mobiilitoiminnallisuus testattava
+22.11.2026 TODO korttien skaalautumisen testaus
+22.11.2026 TODO validointien suoritus HTML / saavutettavuus
+22.11.2026 TODO validoinnit CSS osalta
+22.11.2026 TODO tarkistukset / siivoukset sisällön osalta: TODO:t, Lorem ipsumit, testikoodi
+22.11.2026 TODO itsearviointi ja raportti
+
+
+22.11.2026 OK Bannerimuutokset kaikille sivuille
 - uusi bennerikuva + tekstit bannerin päällä vasta etusivulla
 
 22.11.2026 OK Position elementtiä käytettävä jossain
-
 

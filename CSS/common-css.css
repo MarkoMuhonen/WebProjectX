@@ -169,6 +169,10 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
 }
 
+.contact-cards .card {
+    max-width: none;
+}
+
 @media (max-width: 600px) {
     .article-grid {
         grid-template-columns: 1fr;
@@ -183,7 +187,8 @@ textarea:focus-visible {
 .card-hero {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
     gap: 1rem;
     background-color: rgb(214, 224, 206);
     border: 1px solid #222;
@@ -206,6 +211,17 @@ textarea:focus-visible {
     height: 180px;
     object-fit: cover;
     object-position: center;
+}
+
+.card img.arata-yleiskuva {
+    object-position: center 40%;
+}
+
+.card video {
+    grid-column: 1;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
 }
 
 .card-hero img {

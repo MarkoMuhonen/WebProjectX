@@ -64,7 +64,7 @@
                         <div class="kentta">
                             <label for="nimi">Nimi <span class="pakollinen">*</span></label>
                             <input type="text" id="nimi" name="kokonimi" placeholder="Etunimi Sukunimi"
-                                autocomplete="name" maxlength="100" required>
+                                autocomplete="name" minlength="2" maxlength="100" required>
                         </div>
                         <div class="kentta">
                             <label for="sposti">Sähköposti <span class="pakollinen">*</span></label>
@@ -102,8 +102,6 @@
                         </div>
                     </form>
 
-                    <p id="lomake-kuittaus" role="status" aria-live="polite"></p>
-
                 </article>
             </div>
         </main>
@@ -129,62 +127,6 @@
         </footer>
     </div>
 
-    <script>
-        const lomake = document.querySelector("form");
-        const nimi = document.querySelector("#nimi");
-        const sahkoposti = document.querySelector("#sposti");
-        const puhelin = document.querySelector("#puh");
-        const aihe = document.querySelector("#aihe");
-        const viesti = document.querySelector("#viesti");
-
-        function paivitaMukautettuVirhe(kentta) {
-            kentta.setCustomValidity("");
-
-            if (kentta.validity.valueMissing) {
-                kentta.setCustomValidity(
-                    kentta === nimi ? "Täytä nimesi." :
-                        kentta === sahkoposti ? "Täytä sähköpostiosoitteesi." :
-                            kentta === puhelin ? "Täytä puhelinnumerosi." :
-                                kentta === aihe ? "Valitse yhteydenoton aihe." :
-                                    "Kuvaile asiasi."
-                );
-            } else if (kentta === nimi && kentta.value.trim().length < 2) {
-                kentta.setCustomValidity("Nimen tulee olla vähintään kaksi merkkiä.");
-            } else if (kentta === sahkoposti && kentta.validity.typeMismatch) {
-                kentta.setCustomValidity("Syötä kelvollinen sähköpostiosoite muodossa nimi@domain.fi.");
-            }
-        }
-
-        [nimi, sahkoposti, puhelin, aihe, viesti].forEach((kentta) => {
-            kentta.addEventListener("invalid", () => paivitaMukautettuVirhe(kentta));
-            kentta.addEventListener("input", () => kentta.setCustomValidity(""));
-            kentta.addEventListener("change", () => kentta.setCustomValidity(""));
-        });
-
-        sahkoposti.addEventListener("input", () => {
-            if (sahkoposti.value && sahkoposti.validity.typeMismatch) {
-                sahkoposti.setCustomValidity(
-                    "Syötä kelvollinen sähköpostiosoite muodossa nimi@domain.fi."
-                );
-            }
-        });
-
-        lomake.addEventListener("reset", () => {
-            [nimi, sahkoposti, puhelin, aihe, viesti].forEach((kentta) => kentta.setCustomValidity(""));
-        });
-
-
-        lomake.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const kuittaus = document.querySelector("#lomake-kuittaus");
-            kuittaus.textContent =
-                "Kiitos, viestisi lähetettiin eteenpäin!";
-
-            lomake.reset();
-        });
-
-    </script>
 </body>
 
 </html>
