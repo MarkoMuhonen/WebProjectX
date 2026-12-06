@@ -127,7 +127,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
     outline-offset: 3px;
-    box-shadow: 0 0 0 2px #fff;            
+    box-shadow: 0 0 0 2px #fff;
+    outline: #3b2a18;            
             }
 
 .skip-link {
@@ -246,9 +247,7 @@ textarea:focus-visible {
     grid-column: 1;
     width: 100%;
     max-width: 100%;
-    height: 400px;
-    object-fit: contain;
-    object-position: center;
+    height: auto;
 }
 
 @media (max-width: 400px) {
